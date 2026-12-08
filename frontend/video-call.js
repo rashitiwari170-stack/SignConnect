@@ -58,7 +58,7 @@ function startLocalAIPrediction() {
 
             const image = canvas.toDataURL("image/jpeg");
 
-            const response = await fetch("https://consultancy-weed-imposed-journals.trycloudflare.com/predict", {
+           const response = await fetch("https://signconnect-1.onrender.com/predict", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
