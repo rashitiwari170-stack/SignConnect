@@ -10,7 +10,7 @@ const endButton = document.getElementById("endCall");
 const roomInput = document.getElementById("roomId");
 const callStatus = document.getElementById("callStatus");
 
-const socket = io();
+const socket = io("https://signconnect-call.onrender.com");
 
 let localStream = null;
 let peerConnection = null;
