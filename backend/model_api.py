@@ -12,7 +12,7 @@ from flask_cors import CORS
 
 # Project paths
 BASE_DIR = Path(__file__).resolve().parent.parent
-MODEL_DIR = BASE_DIR.parent / "model"
+MODEL_DIR = BASE_DIR / "model"
 
 # Load trained model
 model = joblib.load(MODEL_DIR / "signconnect_model_new.pkl")
