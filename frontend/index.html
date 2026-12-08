@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SignConnect - AI Sign Language Translator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="video-call.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>🤟</span>
+            SignConnect
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#translator">AI Translator</a>
+            <a href="#video-call">Video Call</a>
+            <a href="#gestures">Gestures</a>
+        </div>
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            AI Powered
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tagline">AI POWERED COMMUNICATION</span>
+
+            <h1>
+                Your Hands Can
+                <span>Speak Too.</span>
+            </h1>
+
+            <p>
+                Breaking communication barriers with Artificial
+                Intelligence and Sign Language Recognition.
+            </p>
+
+            <a href="#translator" class="hero-btn">
+                Start Translating →
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-circle">🤟</div>
+            <div class="floating-text">
+                Communication for Everyone
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- AI TRANSLATOR -->
+    <main class="main-container" id="translator">
+
+        <div class="section-heading">
+            <span class="small-heading">LIVE TRANSLATION</span>
+            <h2>AI Sign Language Translator</h2>
+            <p>Show your hand gesture in front of the camera.</p>
+        </div>
+
+        <div class="translator-grid">
+
+            <section class="glass-card camera-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>📷 Live Camera</h3>
+                        <p>Camera input and hand detection</p>
+                    </div>
+                    <span class="live-label">● LIVE</span>
+                </div>
+
+                <div class="camera-box">
+
+                    <video id="video" autoplay playsinline></video>
+
+                    <div class="camera-placeholder">
+                        <div class="camera-icon">📹</div>
+                        <h3>Camera Preview</h3>
+                        <p>Start your camera to begin</p>
+                    </div>
+
+                </div>
+
+                <p id="cameraStatus" class="camera-status">
+                    Camera is not started
+                </p>
+
+                <div class="camera-buttons">
+                    <button id="startCamera" class="start-btn">
+                        ▶ Start Camera
+                    </button>
+
+                    <button id="stopCamera" class="stop-btn">
+                        ■ Stop Camera
+                    </button>
+                </div>
+
+            </section>
+
+
+            <section class="glass-card prediction-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>🧠 AI Prediction</h3>
+                        <p>Recognized sign language</p>
+                    </div>
+                    <span class="ai-label">AI ACTIVE</span>
+                </div>
+
+                <div class="prediction-display">
+
+                    <div class="prediction-icon">🤟</div>
+
+                    <span class="prediction-caption">
+                        DETECTED GESTURE
+                    </span>
+
+                    <h2 id="prediction">NO SIGN</h2>
+
+                    <p id="confidence">
+                        Waiting for gesture...
+                    </p>
+
+                </div>
+
+                <div class="info-panel">
+                    ✨ Show your hand clearly in front of the camera.
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- TWO USER VIDEO CALL -->
+    <section class="call-container" id="video-call">
+
+        <div class="call-heading">
+
+            <span class="small-heading">LIVE COMMUNICATION</span>
+
+            <h1>Two User Video Calling</h1>
+
+            <p>
+                Connect with another user and communicate
+                through sign language.
+            </p>
+
+        </div>
+
+
+        <!-- ROOM JOIN -->
+        <section class="room-section">
+
+            <input
+                type="text"
+                id="roomId"
+                placeholder="Enter Room ID">
+
+            <button id="joinCall">
+                Join Call
+            </button>
+
+            <p id="callStatus">Not connected</p>
+
+        </section>
+
+
+        <!-- VIDEO PANELS -->
+        <section class="video-grid">
+
+            <div class="video-card">
+
+                <div class="video-heading">
+                    <h3>👤 You</h3>
+                    <span>Local Video</span>
+                </div>
+
+                <video
+                    id="localVideo"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
+
+            </div>
+
+
+            <div class="video-card">
+
+                <div class="video-heading">
+                    <h3>👤 Other User</h3>
+                    <span>Remote Video</span>
+                </div>
+
+                <video
+                    id="remoteVideo"
+                    autoplay
+                    playsinline>
+                </video>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL CONTROLS -->
+        <section class="call-controls">
+
+            <button id="cameraToggle">
+                📷 Camera Off
+            </button>
+
+            <button id="micToggle">
+                🎤 Mute
+            </button>
+
+            <button id="endCall" class="end-call">
+                📞 End Call
+            </button>
+
+        </section>
+
+
+        <!-- LIVE TRANSLATIONS -->
+        <section class="translation-panel">
+
+            <h2>🤟 AI Sign Language Translation</h2>
+
+            <div class="translation-grid">
+
+                <div class="translation-box">
+                    <h3>Your Translation</h3>
+                    <p id="localTranslation">NO SIGN</p>
+                </div>
+
+                <div class="translation-box">
+                    <h3>Other User Translation</h3>
+                    <p id="remoteTranslation">NO SIGN</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- GESTURE CARDS -->
+    <section class="gestures-section" id="gestures">
+
+        <div class="section-heading">
+            <span class="small-heading">SUPPORTED SIGNS</span>
+
+            <h2>Gestures We Recognize</h2>
+
+            <p>Our AI model will recognize these gestures.</p>
+        </div>
+
+        <div class="gesture-grid">
+
+            <div class="gesture-card">
+                <div class="gesture-emoji">👋</div>
+                <h3>HELLO</h3>
+                <p>Greeting gesture</p>
+            </div>
+
+            <div class="gesture-card">
+                <div class="gesture-emoji">🙏</div>
+                <h3>SORRY</h3>
+                <p>Apology gesture</p>
+            </div>
+
+            <div class="gesture-card">
+                <div class="gesture-emoji">🤟</div>
+                <h3>THANK YOU</h3>
+                <p>Thank you gesture</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">🤟 SignConnect</div>
+
+        <p>AI-Based Sign Language Translator</p>
+
+        <p class="copyright">
+            © 2026 SignConnect | College Minor Project
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+   <script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+<script src="video-call.js"></script>
+</body>
+</html>

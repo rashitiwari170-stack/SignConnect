@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SignConnect | Video Call</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="video-call.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>🤟</span>
+            <span>SignConnect</span>
+        </div>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+    </nav>
+
+    <main class="call-container">
+
+        <div class="call-heading">
+            <span class="small-heading">LIVE COMMUNICATION</span>
+            <h1>SignConnect Video Call</h1>
+            <p>Connect, communicate and understand each other.</p>
+        </div>
+
+        <!-- Room Section -->
+        <section class="room-section">
+
+            <input
+                type="text"
+                id="roomId"
+                placeholder="Enter Room ID">
+
+            <button id="joinCall">
+                Join Call
+            </button>
+
+            <p id="callStatus">Not connected</p>
+
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-grid">
+
+            <div class="video-card">
+
+                <div class="video-heading">
+                    <h3>👤 You</h3>
+                    <span>Local Video</span>
+                </div>
+
+                <video
+                    id="localVideo"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
+
+            </div>
+
+
+            <div class="video-card">
+
+                <div class="video-heading">
+                    <h3>👤 Other User</h3>
+                    <span>Remote Video</span>
+                </div>
+
+                <video
+                    id="remoteVideo"
+                    autoplay
+                    playsinline>
+                </video>
+
+            </div>
+
+        </section>
+
+        <!-- Call Controls -->
+        <section class="call-controls">
+
+            <button id="cameraToggle">
+                📷 Camera Off
+            </button>
+
+            <button id="micToggle">
+                🎤 Mute
+            </button>
+
+            <button id="endCall" class="end-call">
+                📞 End Call
+            </button>
+
+        </section>
+
+
+        <!-- AI Translation -->
+        <section class="translation-panel">
+
+            <h2>🤟 AI Sign Language Translation</h2>
+
+            <div class="translation-grid">
+
+                <div class="translation-box">
+                    <h3>Your Translation</h3>
+                    <p id="localTranslation">NO SIGN</p>
+                </div>
+
+                <div class="translation-box">
+                    <h3>Other User Translation</h3>
+                    <p id="remoteTranslation">NO SIGN</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">🤟 SignConnect</div>
+        <p>AI-Based Sign Language Translator</p>
+    </footer>
+
+   <script src="/socket.io/socket.io.js"></script>
+<script src="video-call.js"></script>
+
+</body>
+</html>
