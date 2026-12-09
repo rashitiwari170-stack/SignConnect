@@ -1,4 +1,11 @@
 
+// Login Protection
+const loggedInUser = localStorage.getItem("signconnectUser");
+
+if (!loggedInUser) {
+    window.location.replace("login.html");
+}
+
 const video = document.getElementById("video");
 const startButton = document.getElementById("startCamera");
 const stopButton = document.getElementById("stopCamera");
@@ -122,4 +129,14 @@ function stopPrediction() {
     predictionTimer = null;
     predictionText.textContent = "NO SIGN";
     confidenceText.textContent = "Waiting for gesture...";
+}
+ 
+// Logout functionality
+const logoutBtn = document.getElementById("logoutBtn");
+
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+        localStorage.removeItem("signconnectUser");
+        window.location.href = "login.html";
+    });
 }

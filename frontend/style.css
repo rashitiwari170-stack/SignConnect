@@ -585,3 +585,41 @@ footer p {
     color: #60a5fa;
     text-decoration: none;
 }
+
+/* Modern Logout Button */
+.logout-btn {
+    width: auto;
+    padding: 10px 24px;
+    margin-left: 20px;
+    background: linear-gradient(135deg, #00a5fa, #5c8cff);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 165, 250, 0.25);
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #008bd6, #426fe0);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 165, 250, 0.4);
+}
+
+/* Small Rounded Logout Button */
+nav.navbar .logout-btn {
+    width: auto !important;
+    min-width: 0;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    margin-left: 15px;
+    border-radius: 50px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
