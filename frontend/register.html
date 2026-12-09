@@ -166,29 +166,61 @@
 
     </div>
 
-    <script>
-        const registerForm = document.getElementById("registerForm");
+    
+<script>
+const registerForm = document.getElementById("registerForm");
 
-        registerForm.addEventListener("submit", function(event) {
-            event.preventDefault();
+registerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-            const password = document.getElementById("password").value;
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("message");
 
-            const message = document.getElementById("message");
+    if (password !== confirmPassword) {
+        message.style.color = "#ff6b6b";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
 
-            if (password !== confirmPassword) {
-                message.style.color = "#ff6b6b";
-                message.textContent = "Passwords do not match!";
-                return;
-            }
+    message.textContent = "Registering...";
+    message.style.color = "#60a5fa";
 
-            message.style.color = "#60a5fa";
-            message.textContent =
-                "Registration form is ready. Database connection pending.";
+    try {
+        const response = await fetch("/api/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                confirmPassword
+            })
         });
-    </script>
+
+        const result = await response.json();
+
+        message.textContent = result.message;
+
+        if (response.ok) {
+            message.style.color = "#60a5fa";
+            registerForm.reset();
+        } else {
+            message.style.color = "#ff6b6b";
+        }
+
+    } catch (error) {
+        message.style.color = "#ff6b6b";
+        message.textContent = "Server connection failed!";
+        console.error(error);
+    }
+});
+</script>
+
 
 </body>
 </html>
