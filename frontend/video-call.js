@@ -32,6 +32,14 @@ createRoomButton.addEventListener("click", async () => {
         callStatus.textContent = "Room created! Room ID: " + newRoomId;
     }
 });
+// Automatically fill Room ID from shared link
+const urlParams = new URLSearchParams(window.location.search);
+const sharedRoomId = urlParams.get("room");
+
+if (sharedRoomId) {
+    roomInput.value = sharedRoomId;
+    callStatus.textContent = "Room ID loaded. Click Join Call.";
+}
 
 window.sendSignTranslation = function(gesture) {
     if (!roomId || !socket.connected || !gesture) return;
