@@ -8,6 +8,7 @@ const micButton = document.getElementById("micToggle");
 const endButton = document.getElementById("endCall");
 
 const roomInput = document.getElementById("roomId");
+const createRoomButton = document.getElementById("createRoom");
 const callStatus = document.getElementById("callStatus");
 
 const socket = io("https://signconnect-call.onrender.com");
@@ -16,6 +17,21 @@ let localStream = null;
 let peerConnection = null;
 let roomId = null;
 let lastSentGesture = "";
+// Generate a unique Room ID
+createRoomButton.addEventListener("click", async () => {
+    const newRoomId = "SIGN-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+    roomInput.value = newRoomId;
+
+    const meetingLink = window.location.origin + window.location.pathname + "?room=" + newRoomId;
+
+    try {
+        await navigator.clipboard.writeText(meetingLink);
+        callStatus.textContent = "Room created! Meeting link copied.";
+    } catch (error) {
+        callStatus.textContent = "Room created! Room ID: " + newRoomId;
+    }
+});
 
 window.sendSignTranslation = function(gesture) {
     if (!roomId || !socket.connected || !gesture) return;
