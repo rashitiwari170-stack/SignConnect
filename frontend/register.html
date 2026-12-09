@@ -167,59 +167,73 @@
     </div>
 
     
+
 <script>
+async function hashPassword(password) {
+    const data = new TextEncoder().encode(password);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    return Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
 const registerForm = document.getElementById("registerForm");
 
 registerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
     const message = document.getElementById("message");
 
     if (password !== confirmPassword) {
-        message.style.color = "#ff6b6b";
         message.textContent = "Passwords do not match!";
+        message.style.color = "#ff6b6b";
         return;
     }
 
-    message.textContent = "Registering...";
-    message.style.color = "#60a5fa";
+    if (password.length < 8) {
+        message.textContent = "Password must be at least 8 characters!";
+        message.style.color = "#ff6b6b";
+        return;
+    }
 
     try {
-        const response = await fetch("/api/register", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                password,
-                confirmPassword
-            })
-        });
+        const users = JSON.parse(
+            localStorage.getItem("signconnectUsers") || "[]"
+        );
 
-        const result = await response.json();
-
-        message.textContent = result.message;
-
-        if (response.ok) {
-            message.style.color = "#60a5fa";
-            registerForm.reset();
-        } else {
+        if (users.some(user => user.email === email)) {
+            message.textContent = "Email already registered!";
             message.style.color = "#ff6b6b";
+            return;
         }
 
+        const passwordHash = await hashPassword(password);
+
+        users.push({
+            name,
+            email,
+            passwordHash
+        });
+
+        localStorage.setItem("signconnectUsers", JSON.stringify(users));
+
+        message.textContent = "Registration successful! Please login.";
+        message.style.color = "#60a5fa";
+        registerForm.reset();
+
     } catch (error) {
+        message.textContent = "Registration failed!";
         message.style.color = "#ff6b6b";
-        message.textContent = "Server connection failed!";
         console.error(error);
     }
 });
 </script>
+
 
 
 </body>
