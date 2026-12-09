@@ -7,12 +7,33 @@ const path = require("path");
 const app = express();
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcryptjs");
+const db = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
 const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
         origin: "*",
         methods: ["GET", "POST"]
+    }
+});
+
+// Test MySQL connection
+app.get("/test-db", async (req, res) => {
+    try {
+        const connection = await db.getConnection();
+        connection.release();
+        res.send("MySQL Connected Successfully!");
+    } catch (error) {
+        console.error("Database Error:", error);
+        res.status(500).send("MySQL Connection Failed");
     }
 });
 
